@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#6E1A35">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Beyond the Clinic · Kliniğin Ötesinde</title>
+<meta name="claude:search" content="A bilingual (Turkish and English) anonymous student well-being survey for clinical-year dental students, built as a mobile-first web form. Students pick a language, read a short consent screen and answer six short sections one tap at a time, with a progress bar and burgundy-and-white design. Also called a questionnaire, student stress survey or Kliniğin Ötesinde anketi.">
+<style>
+:root{--bg:#FAF7F5;--surface:#FFFFFF;--ink:#211A1D;--muted:#665D61;--line:#E6DDD9;--wine:#6E1A35;--wine-2:#85213F;--wine-50:#F7EDF0;--wine-100:#ECD7DE;--sand:#F1EAE5;--radius:16px;
+--sans:-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+--serif:ui-serif,"New York","Iowan Old Style",Palatino,Georgia,"Times New Roman",serif;color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--sans);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--wine)}
+:focus-visible{outline:3px solid var(--wine);outline-offset:2px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:560px;margin:0 auto;padding:0 20px}
+.serif{font-family:var(--serif)}
+/* welcome */
+.hero{background:var(--wine);color:#fff;padding:calc(env(safe-area-inset-top) + 56px) 0 44px}
+.hero .org{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.82;margin:0 0 28px;line-height:1.6}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.05;margin:0;letter-spacing:.005em}
+.hero h1 span{display:block}
+.hero h1 .alt{font-size:24px;font-weight:400;font-style:italic;opacity:.9;margin-top:10px}
+.hero .rule{width:44px;height:2px;background:#fff;opacity:.6;margin:26px 0 18px}
+.hero .tag{font-family:var(--serif);font-size:18px;line-height:1.4;margin:0}
+.hero .tag.alt{opacity:.78;font-size:16px;margin-top:6px}
+.langs{padding:28px 0 12px}
+.askl{font-family:var(--serif);font-weight:600;font-size:23px;line-height:1.25;margin:4px 0 2px}
+.askl.alt{font-size:19px;font-weight:400;font-style:italic;color:var(--muted);margin:0 0 20px}
+.langs .label{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+.langbtn{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:68px;margin:0 0 12px;padding:14px 18px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);text-align:left}
+.langbtn strong{display:block;font-family:var(--serif);font-size:22px;font-weight:600}
+.langbtn small{display:block;color:var(--muted);font-size:14px}
+.langbtn svg{flex:none;color:var(--wine)}
+.langbtn:active{background:var(--wine-50)}
+.meta{color:var(--muted);font-size:14px;margin:6px 0 0}
+.sig{color:var(--muted);font-size:13px;text-align:center;padding:26px 0 calc(env(safe-area-inset-bottom) + 24px)}
+/* top bar */
+.top{position:sticky;top:0;z-index:5;background:rgba(250,247,245,.94);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:52px}
+.brand{font-size:12px;letter-spacing:.16em;font-weight:700;color:var(--wine)}
+.step{font-size:13px;color:var(--muted)}
+.bar{height:3px;background:var(--wine-100)}
+.bar i{display:block;height:100%;background:var(--wine);width:0;transition:width .3s ease}
+/* page */
+.page{padding:26px 0 calc(env(safe-area-inset-bottom) + 120px)}
+.kicker{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--wine);font-weight:600;margin:0 0 6px}
+h2.title{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.12;margin:0 0 10px}
+.lead{color:var(--muted);margin:0 0 6px}
+.opt-note{color:var(--muted);font-size:14px;margin:0 0 18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 18px;margin:0 0 16px}
+.qt{font-weight:600;font-size:18px;line-height:1.35;margin:0}
+.hint{color:var(--muted);font-size:14px;margin:6px 0 0}
+.opts{display:grid;gap:10px;margin-top:16px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;min-height:48px;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;text-align:left;line-height:1.35;font-size:16px}
+.opt .ind{flex:none;width:20px;height:20px;margin-top:1px;border:1.6px solid #8B8084;border-radius:50%;display:grid;place-items:center}
+.opt.multi .ind{border-radius:6px}
+.opt[aria-checked="true"]{background:var(--wine-50);border-color:var(--wine);box-shadow:inset 0 0 0 .5px var(--wine)}
+.opt[aria-checked="true"] .ind{border-color:var(--wine);background:var(--wine)}
+.opt[aria-checked="true"] .ind::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
+.opt.multi[aria-checked="true"] .ind::after{width:10px;height:6px;border-radius:0;background:none;border:2px solid #fff;border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+.opt:disabled{opacity:.42;cursor:not-allowed}
+.opt.na{border-style:dashed;color:var(--muted)}
+.counter{font-size:14px;color:var(--wine);font-weight:600;margin:12px 0 0}
+/* rating stepper */
+.rate .stem{font-size:15px;color:var(--muted);margin:0;line-height:1.45}
+.rate .stem strong{color:var(--ink);font-weight:600}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0}
+.dot{width:30px;height:30px;padding:0;border:0;background:none;display:grid;place-items:center}
+.dot i{width:10px;height:10px;border-radius:50%;background:var(--line);display:block}
+.dot.done i{background:var(--wine)}
+.dot.cur i{width:12px;height:12px;background:var(--surface);box-shadow:0 0 0 2px var(--wine)}
+.dot.cur.done i{background:var(--wine)}
+.item{margin-top:14px}
+.item .count{font-size:13px;color:var(--muted);margin:0 0 4px}
+.item .itext{font-family:var(--serif);font-size:21px;line-height:1.3;margin:0 0 14px;outline:none}
+.scale{display:grid;gap:8px}
+.scale .opt{align-items:center;justify-content:space-between}
+.scale .opt .val{flex:none;font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px;min-width:1.2em;text-align:right}
+.scale .opt[aria-checked="true"] .val{color:var(--wine);font-weight:700}
+.skip{margin-top:6px;min-height:44px;background:none;border:0;color:var(--muted);font-size:15px;padding:8px 4px;text-decoration:underline;text-underline-offset:3px}
+.summary{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--line)}
+.summary li{border-bottom:1px solid var(--line)}
+.summary button{display:flex;gap:12px;justify-content:space-between;align-items:flex-start;width:100%;background:none;border:0;padding:12px 2px;text-align:left;min-height:48px}
+.summary .s-i{font-size:15px;line-height:1.35}
+.summary .s-a{flex:none;max-width:44%;text-align:right;font-size:14px;color:var(--wine);font-weight:600}
+.summary .s-a.empty{color:var(--muted);font-weight:400}
+.credit{font-size:12.5px;line-height:1.4;color:var(--muted);margin:14px 0 0}
+.okline{display:flex;align-items:center;gap:8px;margin:14px 0 0;color:var(--wine);font-weight:600;font-size:15px}
+textarea{width:100%;min-height:132px;margin-top:14px;padding:14px;border:1px solid var(--line);border-radius:12px;font:16px/1.45 var(--sans);color:var(--ink);background:#fff;resize:vertical}
+textarea:focus{outline:3px solid var(--wine-100);border-color:var(--wine)}
+.chars{font-size:13px;color:var(--muted);text-align:right;margin-top:6px}
+/* bottom nav */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:12px 0 calc(env(safe-area-inset-bottom) + 12px)}
+.nav .wrap{display:flex;gap:10px}
+.btn{min-height:52px;border-radius:14px;padding:0 20px;font-weight:600;font-size:17px;border:1px solid transparent}
+.btn.primary{flex:1;background:var(--wine);color:#fff}
+.btn.primary:active{background:var(--wine-2)}
+.btn.ghost{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.btn[disabled]{opacity:.6}
+/* intro + done */
+.facts{list-style:none;padding:0;margin:20px 0 0}
+.facts li{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.45}
+.facts li:last-child{border-bottom:1px solid var(--line)}
+.facts svg{flex:none;color:var(--wine);margin-top:2px}
+.consent{color:var(--muted);font-size:14px;margin:18px 0 0}
+.backlink{min-height:44px;background:none;border:0;color:var(--muted);font-size:15px;padding:10px 0;margin:0 0 8px;display:inline-flex;align-items:center;gap:6px}
+.done-mark{width:56px;height:56px;border-radius:50%;background:var(--wine);color:#fff;display:grid;place-items:center;margin:8px 0 18px}
+.support{background:var(--sand);border-radius:var(--radius);padding:18px;margin:22px 0 0}
+.support h3{font-family:var(--serif);font-size:19px;margin:0 0 6px;font-weight:600}
+.support p{margin:0 0 10px;font-size:15px}
+.demo{background:#FFF7E6;border:1px solid #F0D9A8;color:#5A4210;border-radius:12px;padding:10px 14px;font-size:14px;margin:0 0 16px}
+details.payload{margin-top:16px;font-size:13px}
+details.payload pre{white-space:pre-wrap;word-break:break-word;background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px;max-height:320px;overflow:auto}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 64px);transform:translateX(-50%);background:var(--ink);color:#fff;font-size:14px;padding:10px 16px;border-radius:999px;z-index:9;max-width:90vw}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media (min-width:600px){.hero h1{font-size:48px}.page{padding-top:36px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app" aria-live="polite"></div>
+<div class="hp" aria-hidden="true"><label>Website<input id="hp" tabindex="-1" autocomplete="off"></label></div>
+<noscript><p style="padding:24px">Please enable JavaScript to take this survey. · Bu anketi doldurmak için JavaScript'i etkinleştir.</p></noscript>
+<script>
+"use strict";
+const SURVEY = {"version":"1.0.0","scales":{"stress4":[{"v":1,"en":"Not stressful","tr":"Stresli değil"},{"v":2,"en":"Somewhat stressful","tr":"Biraz stresli"},{"v":3,"en":"Quite stressful","tr":"Oldukça stresli"},{"v":4,"en":"Very stressful","tr":"Çok stresli"},{"v":8,"en":"Not applicable to me","tr":"Benim için geçerli değil","na":true}],"freq5":[{"v":0,"en":"Never","tr":"Hiçbir zaman"},{"v":1,"en":"Rarely","tr":"Nadiren"},{"v":2,"en":"Sometimes","tr":"Bazen"},{"v":3,"en":"Often","tr":"Sık sık"},{"v":4,"en":"Very often","tr":"Çok sık"}],"freq5na":[{"v":0,"en":"Never","tr":"Hiçbir zaman"},{"v":1,"en":"Rarely","tr":"Nadiren"},{"v":2,"en":"Sometimes","tr":"Bazen"},{"v":3,"en":"Often","tr":"Sık sık"},{"v":4,"en":"Very often","tr":"Çok sık"},{"v":8,"en":"Did not apply to me in the last 14 days","tr":"Son 14 günde benim için geçerli değildi","na":true}],"who5":[{"v":5,"en":"All of the time","tr":"Her zaman"},{"v":4,"en":"Most of the time","tr":"Çoğu zaman"},{"v":3,"en":"More than half of the time","tr":"Geçen zamanın yarısından çoğunda"},{"v":2,"en":"Less than half of the time","tr":"Geçen zamanın yarısından daha azında"},{"v":1,"en":"Some of the time","tr":"Bazen"},{"v":0,"en":"At no time","tr":"Hiçbir zaman"}],"cbiDeg":[{"v":4,"en":"To a very high degree","tr":"Oldukça yüksek düzeyde"},{"v":3,"en":"To a high degree","tr":"Yüksek düzeyde"},{"v":2,"en":"Somewhat","tr":"Biraz"},{"v":1,"en":"To a low degree","tr":"Düşük düzeyde"},{"v":0,"en":"To a very low degree","tr":"Çok düşük düzeyde"}],"cbiFreq":[{"v":4,"en":"Always","tr":"Daima"},{"v":3,"en":"Often","tr":"Sıklıkla"},{"v":2,"en":"Sometimes","tr":"Bazen"},{"v":1,"en":"Seldom","tr":"Nadiren"},{"v":0,"en":"Never / almost never","tr":"Hiç / neredeyse hiç"}]},"sections":[{"id":"S1","domain":"D1","title":{"en":"About you","tr":"Seni tanıyalım"},"lead":{"en":"Three quick questions so we can compare groups. Nothing here identifies you.","tr":"Grupları karşılaştırabilmek için üç kısa soru. Bunların hiçbiri seni tanınır kılmaz."},"questions":[{"id":"P01","type":"single","group":1,"q":{"en":"Which year are you in?","tr":"Kaçıncı sınıftasın?"},"options":[{"c":4,"en":"4th year","tr":"4. sınıf"},{"c":5,"en":"5th year","tr":"5. sınıf"}],"cb":{"var":"Sınıf düzeyi","src":"Proje (tanımlayıcı)","kind":"project","an":"Frekans; diğer tüm değişkenler için gruplama (4. ve 5. sınıf karşılaştırması).","sig":"Sorunların hangi sınıfta yoğunlaştığı (ör. 5. sınıfta kota ve mezuniyet baskısı).","sol":"Sınıfa özgü müdahale (4. sınıf: kliniğe uyum; 5. sınıf: kota ve mezuniyet planlaması).","lim":"Alt grup 10 kişiden azsa ayrı raporlanmaz."}},{"id":"P02","type":"single","group":1,"q":{"en":"Which program are you in?","tr":"Hangi programda okuyorsun?"},"options":[{"c":1,"en":"Turkish-taught program","tr":"Türkçe program"},{"c":2,"en":"English-taught program","tr":"İngilizce program"},{"c":9,"en":"Prefer not to say","tr":"Belirtmek istemiyorum"}],"cb":{"var":"Eğitim dili / program","src":"Proje (tanımlayıcı)","kind":"project","an":"Frekans; dil-iletişim stresörü (A01_comm) ve destek engelleri (C05_language) için karşılaştırma.","sig":"Programlar arası farklı ihtiyaçlar (ör. İngilizce programda hastayla iletişim).","sol":"Program diline göre destek (hasta iletişimi için Türkçe klinik iletişim desteği).","lim":"Program dili uyruk veya ana dil anlamına gelmez; küçük alt gruplar birleştirilir."}},{"id":"P03","type":"multi","group":1,"q":{"en":"Besides your studies, do you currently have any of these responsibilities?","tr":"Eğitiminin dışında şu anda bu sorumluluklardan herhangi biri var mı?"},"hint":{"en":"Select all that apply.","tr":"Uygun olanların hepsini seç."},"options":[{"c":"job","en":"A paid job","tr":"Ücretli bir iş"},{"c":"care","en":"Caring for a family member","tr":"Bir aile üyesinin bakımı"},{"c":"commute","en":"A long commute (over 1 hour each way)","tr":"Uzun yol (tek yön 1 saatten fazla)"},{"c":"none","en":"None of these","tr":"Hiçbiri","excl":true},{"c":"pns","en":"Prefer not to say","tr":"Belirtmek istemiyorum","excl":true}],"cb":{"var":"Eğitim dışı yük","src":"Proje; kişisel ve sistemsel zorlukları ayırmak için","kind":"project","an":"Her seçenek için oran; stres, tükenmişlik ve zaman yetersizliği ile çapraz tablo.","sig":"Zaman yetersizliğinin bir kısmının fakülte dışı yükten gelip gelmediği.","sol":"Esnek randevu ve telafi olanakları; kişisel yükü olanlar için yönlendirme.","lim":"Yükün yoğunluğu (saat) sorulmadı; yalnızca var/yok."}}]},{"id":"S2","domain":"D2","title":{"en":"Academic & clinical stress","tr":"Akademik ve klinik stres"},"lead":{"en":"Where the pressure comes from. There are no right or wrong answers.","tr":"Baskının nereden geldiği. Doğru ya da yanlış cevap yok."},"questions":[{"id":"A01","type":"rating","scale":"stress4","group":2,"q":{"en":"This semester, how stressful has each of the following been for you?","tr":"Bu dönem aşağıdakilerin her biri senin için ne kadar stresli oldu?"},"items":[{"id":"A01_exams","en":"The number of exams and how close together they are","tr":"Sınavların sayısı ve birbirine yakınlığı","var":"Sınav yoğunluğu"},{"id":"A01_fail","en":"Fear of failing a course or the year","tr":"Bir dersten veya sınıftan kalma korkusu","var":"Başarısızlık korkusu"},{"id":"A01_quota","en":"Completing clinical requirements (quotas)","tr":"Klinik gereksinimleri (kotaları) tamamlamak","var":"Klinik kota baskısı"},{"id":"A01_findpt","en":"Finding suitable patients","tr":"Uygun hasta bulmak","var":"Hasta bulma güçlüğü"},{"id":"A01_noshow","en":"Patient cancellations or no-shows","tr":"Hastaların randevuyu iptal etmesi veya gelmemesi","var":"Hasta iptali / gelmemesi"},{"id":"A01_wait","en":"Waiting for instructor approval or supervision in the clinic","tr":"Klinikte öğretim elemanı onayı veya gözetimi için beklemek","var":"Onay/gözetim bekleme"},{"id":"A01_resources","en":"Access to dental units, instruments and materials","tr":"Ünit, alet ve malzemeye erişim","var":"Klinik kaynaklara erişim"},{"id":"A01_feedback","en":"Inconsistent feedback between instructors","tr":"Öğretim elemanları arasında tutarsız geri bildirim","var":"Tutarsız geri bildirim"},{"id":"A01_mistake","en":"Fear of making mistakes when treating patients","tr":"Hasta tedavisinde hata yapma korkusu","var":"Klinik hata korkusu"},{"id":"A01_comm","en":"Communicating with patients (including language barriers)","tr":"Hastalarla iletişim (dil engeli dahil)","var":"Hasta iletişimi / dil"},{"id":"A01_selfexp","en":"My own high expectations of myself","tr":"Kendimden yüksek beklentilerim","var":"Yüksek öz-beklenti (mükemmeliyetçilik göstergesi)"},{"id":"A01_personal","en":"Personal or family matters outside the faculty","tr":"Fakülte dışındaki kişisel veya ailevi konular","var":"Fakülte dışı kişisel stres"}],"cb":{"var":"Stres kaynakları (12 madde)","kind":"literature","src":"DES alanlarından uyarlandı (Garbee ve ark. 1980; Türkiye: Peker ve ark. 2009; Uraz ve ark. 2013; Ersan ve ark. 2017). Geçerliği kanıtlanmış ölçek olarak raporlanmaz.","an":"Her madde için ortalama, '3–4 (oldukça/çok stresli)' oranı ve sıralama; 'geçerli değil' (8) analiz dışı. Maddeler dört gruba ayrılır: akademik (exams, fail), klinik-süreç (quota, findpt, noshow, wait, resources), değerlendirme (feedback), kişisel-duygusal (mistake, selfexp, personal); iletişim ayrı.","sig":"Stresin sistemsel mi (kota, hasta, bekleme, kaynak) yoksa bireysel mi (öz-beklenti, kişisel konular) olduğu; hasta bulma ile klinik beceri kaygısının ayrımı.","sol":"Sistemsel ağırlıkta: hasta havuzu ve randevu desteği, onay süreçlerinde düzenleme, kaynak planlaması, değerlendirme ölçütlerinin standardizasyonu. Bireysel ağırlıkta: mentorluk ve kaygı yönetimi atölyeleri.","lim":"Algılanan stres düzeyidir; nedensellik göstermez. Toplam DES puanı hesaplanmaz."}},{"id":"A02","type":"rating","scale":"freq5na","group":3,"q":{"en":"In the last 14 days, how often did this happen?","tr":"Son 14 günde bu ne sıklıkla oldu?"},"items":[{"id":"A02_examanx","en":"I felt very anxious before or during an exam.","tr":"Bir sınavdan önce veya sınav sırasında çok kaygılandım.","var":"Sınav kaygısı"},{"id":"A02_preptime","en":"I didn't have enough time to prepare for an exam the way I wanted to.","tr":"Bir sınava istediğim gibi hazırlanmak için yeterli zamanım olmadı.","var":"Sınava hazırlık için zaman yetersizliği"},{"id":"A02_clinanx","en":"Worry about making a mistake affected how I worked in the clinic.","tr":"Hata yapma endişesi klinikteki çalışmamı etkiledi.","var":"Klinik performans kaygısı"},{"id":"A02_motiv","en":"I felt motivated about my dental studies.","tr":"Diş hekimliği eğitimim için kendimi motive hissettim.","var":"Motivasyon (olumlu madde)","scale":"freq5"}],"cb":{"var":"Sınav kaygısı, hazırlık zamanı, klinik kaygı, motivasyon","kind":"literature","src":"Proje maddeleri; sınav kaygısı ve performans kaygısı literatürüne dayanır (Elani ve ark. 2014; Collin ve ark. 2020).","an":"Frekans dağılımı ve '3–4 (sık/çok sık)' oranı. Çapraz tablo: examanx yüksek + preptime düşük = kaygı odaklı; preptime yüksek + examanx düşük = zaman/yük odaklı. motiv × CBI: motivasyon düşük ama tükenmişlik düşük ≠ motivasyon düşük ve tükenmişlik yüksek.","sig":"Sınav kaygısı ile hazırlıksızlığı; düşük motivasyon ile süregelen tükenmişliği ayırır.","sol":"Kaygı odaklı: sınav kaygısı atölyesi, deneme sınavları. Zaman odaklı: sınav takvimi dengelemesi. Tükenmişlik ağırlıklı: yük ve dinlenme düzenlemesi; salt motivasyon: mesleki anlam ve mentorluk.","lim":"Maddeler koşul içermez; kaygı ile hazırlıksızlık ayrımı tek maddeden değil, examanx × preptime çapraz tablosundan yapılır. Son 14 gün sınav içermiyorsa 'geçerli değil' seçilir; anketin sınav dönemine göre zamanlaması sonuçları etkiler."}}]},{"id":"S3","domain":"D3","title":{"en":"Well-being","tr":"İyi oluş"},"lead":{"en":"Two short, widely used sets of questions about how you have been feeling.","tr":"Nasıl hissettiğine dair, yaygın kullanılan iki kısa soru seti."},"questions":[{"id":"W01","type":"rating","scale":"who5","group":4,"validated":"WHO-5","q":{"en":"Please indicate for each of the five statements which is closest to how you have been feeling over the last two weeks. Notice that higher numbers mean better well-being.","tr":"Aşağıdaki beş tanımlamadan her biri için, son iki hafta süresince kendinizi nasıl hissettiğinize en yakın olan yanıtı veriniz. Daha büyük sayıların daha iyi bir iyilik hali anlamına geldiğine dikkat ediniz."},"hint":{"en":"Over the last two weeks","tr":"Son iki hafta boyunca"},"credit":{"en":"WHO-5 © World Health Organization 2024, CC BY-NC-SA 3.0 IGO.","tr":"WHO-5 © Dünya Sağlık Örgütü 2024, CC BY-NC-SA 3.0 IGO. Türkçe çeviri: WHO bu çevirinin içeriğinden veya doğruluğundan sorumlu değildir; bağlayıcı sürüm İngilizcedir."},"showValues":true,"items":[{"id":"W01_1","en":"I have felt cheerful and in good spirits","tr":"Kendimi neşeli ve keyifli hissettim","var":"WHO-5 madde 1"},{"id":"W01_2","en":"I have felt calm and relaxed","tr":"Kendimi sakin ve gevşemiş hissettim","var":"WHO-5 madde 2"},{"id":"W01_3","en":"I have felt active and vigorous","tr":"Kendimi aktif ve dinç hissettim","var":"WHO-5 madde 3"},{"id":"W01_4","en":"I woke up feeling fresh and rested","tr":"Sabahları kendimi taze ve dinlenmiş hissederek uyandım","var":"WHO-5 madde 4 (uyku sonrası dinlenmişlik)"},{"id":"W01_5","en":"My daily life has been filled with things that interest me","tr":"Günlük yaşantım beni ilgilendiren şeylerle dolu","var":"WHO-5 madde 5"}],"cb":{"var":"Ruhsal iyi oluş (WHO-5)","kind":"validated","src":"WHO-5 (WHO 2024, CC BY-NC-SA 3.0 IGO). Türkçe: WHO'nun yayımladığı resmi Türkçe çeviri (Eser; geçerlik: Eser ve ark. 2019, α=0.81, yetişkin). Yönerge, madde, süre (2 hafta), seçenek ve puanlama birebir korundu.","an":"Ham puan 0–25, yüzde puan = ham × 4 (0–100). Ortalama, dağılım, sınıf/program karşılaştırması; α hesaplanır. <50 olan oran yalnızca toplu olarak raporlanır.","sig":"Grubun genel iyi oluş düzeyi; düşük iyi oluşla ilişkili stres kaynakları.","sol":"Düşük iyi oluş yaygınsa psikolojik danışmanlığa erişim ve tanıtım öncelikli; kaynaklarla eşleştirme.","lim":"Tarama aracıdır, tanı koymaz. Bireysel puan öğrenciye gösterilmez, kimse 'riskli' olarak etiketlenmez."}},{"id":"W02","type":"rating","group":5,"validated":"CBI-S","q":{"en":"These questions are about how your studies affect you.","tr":"Aşağıdaki sorular eğitiminin seni nasıl etkilediğiyle ilgili."},"items":[{"id":"W02_1","en":"Are your studies emotionally exhausting?","tr":"Eğitiminiz duygusal anlamda yorucu mudur?","var":"CBI eğitim 1","scale":"cbiDeg"},{"id":"W02_2","en":"Do you feel burnt out because of your studies?","tr":"Eğitiminiz nedeniyle tükendiğinizi hisseder misiniz?","var":"CBI eğitim 2","scale":"cbiDeg"},{"id":"W02_3","en":"Do your studies frustrate you?","tr":"Eğitiminiz sizi bunaltır mı?","var":"CBI eğitim 3","scale":"cbiDeg"},{"id":"W02_4","en":"Do you feel worn out at the end of the day at the faculty?","tr":"Fakültede geçen günün sonunda kendinizi tükenmiş hisseder misiniz?","var":"CBI eğitim 4","scale":"cbiFreq"},{"id":"W02_5","en":"Are you exhausted in the morning at the thought of another day at the faculty?","tr":"Sabahları fakültede geçecek yeni bir günü düşününce kendinizi bitkin hisseder misiniz?","var":"CBI eğitim 5","scale":"cbiFreq"},{"id":"W02_6","en":"Do you feel that every hour of study is tiring for you?","tr":"Eğitimle geçen her saatin sizin için yorucu olduğunu düşünür müsünüz?","var":"CBI eğitim 6","scale":"cbiFreq"},{"id":"W02_7","en":"Do you have enough energy for family and friends during leisure time?","tr":"Okul dışı zamanlarınızda aileniz ve arkadaşlarınız için yeterli vakit ayıracak gücü kendinizde bulur musunuz?","var":"CBI eğitim 7 (ters puanlanır)","scale":"cbiFreq","reverse":true}],"cb":{"var":"Eğitime bağlı tükenmişlik (CBI-S, 7 madde)","kind":"validated","src":"Copenhagen Burnout Inventory iş-ilişkili alt ölçeği (Kristensen ve ark. 2005; kamu malı), geliştiricilerin önerdiği şekilde 'iş' yerine 'eğitim' (CBI-S: Campos ve ark. 2013). Türkçe ifadeler Bakoğlu Deliorman ve ark. (2009) Türkçe CBI'dan uyarlandı; öğrenci formu Türkçede ayrıca geçerlenmedi.","an":"Her madde 4→100, 3→75, 2→50, 1→25, 0→0; madde 7 ters. Alt ölçek puanı = yanıtlanan maddelerin ortalaması (en az 4 madde). α her dil için ayrı raporlanır.","sig":"Eğitime bağlı tükenmişlik düzeyi; motivasyon (A02_motiv) ile birlikte düşük motivasyon ile tükenmişliği ayırır.","sol":"Yüksek tükenmişlik + sistemsel stres: iş yükü ve takvim düzenlemesi; yüksek tükenmişlik + düşük destek: danışmanlığa erişim, akran desteği.","lim":"Türkçe öğrenci formu yerel olarak geçerlenmemiştir; TR ve EN puanları doğrudan karşılaştırılmadan önce α ve madde dağılımları kontrol edilir. Tanı aracı değildir; kesme puanı öğrenciye uygulanmaz."}}]},{"id":"S4","domain":"D4","title":{"en":"Daily life & time","tr":"Günlük yaşam ve zaman"},"lead":{"en":"How your days are going outside the exam hall and the clinic.","tr":"Sınav salonu ve klinik dışında günlerinin nasıl geçtiği."},"questions":[{"id":"W03","type":"rating","scale":"freq5","group":6,"q":{"en":"In the last 14 days, how often did this happen?","tr":"Son 14 günde bu ne sıklıkla oldu?"},"items":[{"id":"W03_meal","en":"I skipped a meal because of my academic or clinical schedule.","tr":"Ders veya klinik programım yüzünden bir öğünü atladım.","var":"Öğün atlama","dom":"D3"},{"id":"W03_water","en":"I didn't drink enough water during the day because of my schedule.","tr":"Programım yüzünden gün içinde yeterince su içemedim.","var":"Yetersiz su tüketimi","dom":"D3"},{"id":"W03_focus","en":"I found it hard to concentrate in lectures or in the clinic.","tr":"Derslerde veya klinikte dikkatimi toplamakta zorlandım.","var":"Dikkat/odaklanma güçlüğü","dom":"D3"},{"id":"W03_social","en":"I had no time for friends or a social life.","tr":"Arkadaşlarıma veya sosyal hayatıma zaman ayıramadım.","var":"Sosyal yaşama zaman ayıramama","dom":"D4"},{"id":"W03_metime","en":"I had no time to rest or do things I enjoy.","tr":"Dinlenmeye veya keyif aldığım şeylere zaman ayıramadım.","var":"Kişisel zaman / dinlenme eksikliği","dom":"D4"}],"cb":{"var":"Günlük yaşama etki (5 ayrı madde)","kind":"literature","src":"Proje maddeleri; her durum ayrı sorulur (öğün, su, odak, sosyal, kişisel zaman). Uyku ve öz-bakım literatürü: Jowkar ve ark. 2022; Gaş ve ark. 2021.","an":"Her madde için '3–4' oranı; madde puanları toplanmaz. Stres kaynakları ve CBI ile korelasyon (Spearman).","sig":"Yükün temel ihtiyaçlara (beslenme, su) ve sosyal yaşama yansıması.","sol":"Klinik günlerinde korunan molalar, su/yemek erişimi; program yoğunluğunun dağıtılması; sosyal etkinlik saatleri.","lim":"Öz-bildirim; nedensellik çıkarılmaz (ör. odak güçlüğü uykudan veya stresten olabilir)."}},{"id":"W04","type":"single","group":6,"dom":"D3","q":{"en":"In the last 14 days, on a typical night before a clinic or study day, how many hours did you sleep?","tr":"Son 14 günde, klinik veya ders olan bir günden önceki tipik bir gecede kaç saat uyudun?"},"options":[{"c":1,"en":"Less than 5 hours","tr":"5 saatten az"},{"c":2,"en":"5–6 hours","tr":"5–6 saat"},{"c":3,"en":"6–7 hours","tr":"6–7 saat"},{"c":4,"en":"7–8 hours","tr":"7–8 saat"},{"c":5,"en":"More than 8 hours","tr":"8 saatten fazla"}],"cb":{"var":"Uyku süresi (kategorik)","kind":"literature","src":"Proje maddesi; uyku kalitesi ayrıca WHO-5 madde 4 ile dolaylı izlenir.","an":"Dağılım; '<6 saat' oranı; CBI, WHO-5 ve W03_focus ile çapraz tablo.","sig":"Kısa uykunun yaygınlığı ve yük/takvim ile ilişkisi.","sol":"Sınav ve klinik takviminin geç saat/erken saat yığılmasını azaltma; uyku hijyeni içeriği.","lim":"Uyku kalitesini ölçmez (PSQI kullanılmadı, süre kısıtı)."}},{"id":"T01","type":"rating","scale":"freq5","group":7,"q":{"en":"In the last 14 days, how often did this happen?","tr":"Son 14 günde bu ne sıklıkla oldu?"},"items":[{"id":"T01_plan","en":"I planned my week in advance.","tr":"Haftamı önceden planladım.","var":"Planlama davranışı"},{"id":"T01_procras","en":"I put off important tasks until the last minute.","tr":"Önemli işleri son ana kadar erteledim.","var":"Erteleme"},{"id":"T01_overload","en":"There wasn't enough time to complete my academic and clinical responsibilities.","tr":"Akademik ve klinik sorumluluklarımı tamamlamaya zaman yetmedi.","var":"Zaman yetersizliği (yük)"}],"cb":{"var":"Zaman yönetimi ve yük","kind":"literature","src":"Zaman yönetimi davranışı literatüründen (Macan 1990) uyarlanan proje maddeleri.","an":"Dört profil: (1) plan yüksek + overload yüksek = yük sorunu; (2) plan düşük/erteleme yüksek + overload düşük = zaman yönetimi; (3) ikisi de yüksek = karma; (4) ikisi de düşük. Profil oranları sınıfa göre.","sig":"Zaman yönetimi eksikliği ile aşırı akademik/klinik yükü ayırır.","sol":"Profil 1 ağırlıktaysa fakülte düzeyinde yük/takvim düzenlemesi; profil 2 ağırlıktaysa zaman yönetimi atölyesi ve planlama araçları.","lim":"Üç maddelik gösterge; zaman yönetimi becerisini objektif ölçmez. 'Yük' maddesi bilinçli olarak koşulsuz yazıldı (öncül içermez); planlama ile yük ayrımı profil analiziyle yapılır."}}]},{"id":"S5","domain":"D5","title":{"en":"Coping & support","tr":"Başa çıkma ve destek"},"lead":{"en":"What you already do that helps, and where support could reach you better.","tr":"Zaten sana iyi gelen şeyler ve desteğin sana nasıl daha iyi ulaşabileceği."},"questions":[{"id":"C01","type":"multi","group":8,"q":{"en":"When things get stressful, what do you usually do?","tr":"İşler stresli olduğunda genellikle ne yaparsın?"},"hint":{"en":"Select all that apply.","tr":"Uygun olanların hepsini seç."},"options":[{"c":"exercise","en":"Exercise or physical activity","tr":"Spor veya fiziksel aktivite","sty":"active"},{"c":"plan","en":"Make a plan and take action","tr":"Plan yapıp harekete geçmek","sty":"active"},{"c":"talk","en":"Talk to someone close for emotional support","tr":"Duygusal destek için yakın biriyle konuşmak","sty":"support"},{"c":"advice","en":"Ask someone for practical help or advice","tr":"Birinden pratik yardım veya tavsiye istemek","sty":"support"},{"c":"reframe","en":"Try to see the situation in a more positive way","tr":"Duruma daha olumlu bir açıdan bakmaya çalışmak","sty":"cognitive"},{"c":"faith","en":"Pray or turn to my faith","tr":"Dua etmek veya inancıma yönelmek","sty":"cognitive"},{"c":"relax","en":"Meditation, breathing or relaxation exercises","tr":"Meditasyon, nefes veya gevşeme egzersizleri","sty":"active"},{"c":"enjoy","en":"Do something I enjoy (e.g. music, a hobby)","tr":"Keyif aldığım bir şey yapmak (ör. müzik, hobi)","sty":"active"},{"c":"distract","en":"Distract myself with social media, series or games","tr":"Sosyal medya, dizi veya oyunla dikkatimi dağıtmak","sty":"avoidant"},{"c":"avoid","en":"Put things off or avoid the problem","tr":"İşleri ertelemek veya sorundan kaçmak","sty":"avoidant"},{"c":"withdraw","en":"Withdraw from other people","tr":"İnsanlardan uzaklaşmak, içime kapanmak","sty":"avoidant"},{"c":"caffeine","en":"Drink more coffee or energy drinks","tr":"Daha fazla kahve veya enerji içeceği içmek","sty":"substance"},{"c":"smoke","en":"Smoke or vape more","tr":"Daha fazla sigara veya elektronik sigara içmek","sty":"substance"},{"c":"selfblame","en":"Blame myself","tr":"Kendimi suçlamak","sty":"avoidant"},{"c":"none","en":"None of these","tr":"Bunların hiçbiri","excl":true}],"cb":{"var":"Başa çıkma stratejileri (çoklu seçim)","kind":"literature","src":"Brief COPE kategorilerinden türetildi (Carver 1997; Türkçe: Bacanlı ve ark. 2013). Ölçek olarak puanlanmaz.","an":"Her strateji için kullanım oranı; strateji grupları (aktif, destek, bilişsel, kaçınmacı, madde) için 'en az biri' oranı. CBI ve WHO-5 ile karşılaştırma (Mann-Whitney).","sig":"Uyumlu ve kaçınmacı stratejilerin yaygınlığı; kaçınmacı strateji ile yüksek tükenmişlik birlikteliği.","sol":"Yaygın uyumlu stratejileri (ör. spor, planlama) güçlendiren içerik; kaçınmacı ağırlıkta beceri temelli atölyeler.","lim":"Sıklık veya yoğunluk ölçülmez; Brief COPE puanı hesaplanamaz."}},{"id":"C02","type":"single","group":8,"pipeFrom":"C01","q":{"en":"Of the ones you selected, which helps you the most?","tr":"Seçtiklerinden hangisi sana en çok iyi geliyor?"},"extra":[{"c":"nothing","en":"None of them really helps","tr":"Hiçbiri gerçekten işe yaramıyor"}],"cb":{"var":"En yararlı strateji (güçlü yön)","kind":"project","src":"Proje; kullanılan ile işe yarayanı ayırmak ve güçlü yönleri görmek için.","an":"En yararlı stratejilerin dağılımı; 'hiçbiri' oranı.","sig":"Öğrencilerin zaten işe yarayan yöntemleri; destek ihtiyacı (hiçbiri işe yaramıyor).","sol":"Rehberde öğrencilerin kendi işe yarayan yöntemlerini öne çıkarma; 'hiçbiri' yüksekse danışmanlık yönlendirmesi.","lim":"Yalnızca C01'de seçilenler arasından seçilir."}},{"id":"C03","type":"single","group":9,"q":{"en":"When you face a difficulty related to your studies, which statement fits you best?","tr":"Eğitiminle ilgili bir zorlukla karşılaştığında hangi ifade sana en uygun?"},"options":[{"c":1,"en":"I usually handle it on my own, and that works for me.","tr":"Genellikle kendi başıma hallederim ve bu benim için işe yarar."},{"c":2,"en":"I usually handle it on my own, but I'd like more support.","tr":"Genellikle kendi başıma hallederim ama daha fazla destek isterdim."},{"c":3,"en":"I ask for support and usually get the help I need.","tr":"Destek isterim ve genellikle ihtiyacım olan yardımı alırım."},{"c":4,"en":"I ask for support, but often don't get the help I need.","tr":"Destek isterim ama çoğu zaman ihtiyacım olan yardımı alamam."},{"c":5,"en":"I don't know where to get support.","tr":"Nereden destek alacağımı bilmiyorum."}],"cb":{"var":"Destek tutumu","kind":"project","src":"Proje maddesi; tercih edilen bağımsız başa çıkma ile karşılanmayan destek ihtiyacını ayırır.","an":"Dağılım; karşılanmayan ihtiyaç = 2+4+5 oranı. CBI ve WHO-5 ile karşılaştırma.","sig":"Bağımsız başa çıkma tercihi (1) ile destek eksikliği (2, 4, 5) ve yönlendirme eksikliği (5).","sol":"5 yüksekse: destek kanallarının görünürlüğü (tek sayfalık rehber, sınıf duyuruları). 4 yüksekse: mevcut desteğin kalitesi ve erişilebilirliği.","lim":"Tek madde; zorluğun türünü ayırmaz."}},{"id":"C05","type":"multi","group":9,"showIf":{"C03":[2,4,5]},"q":{"en":"What makes it harder for you to get support?","tr":"Destek almanı ne zorlaştırıyor?"},"hint":{"en":"Select all that apply.","tr":"Uygun olanların hepsini seç."},"options":[{"c":"time","en":"Not having time","tr":"Zamanımın olmaması"},{"c":"where","en":"Not knowing where to go","tr":"Nereye başvuracağımı bilmemek"},{"c":"judged","en":"Worrying about being judged","tr":"Yargılanma endişesi"},{"c":"grades","en":"Worrying it could affect my grades or clinical evaluations","tr":"Notlarımı veya klinik değerlendirmelerimi etkileyebileceği endişesi"},{"c":"confid","en":"Concerns about confidentiality","tr":"Gizlilik konusundaki endişeler"},{"c":"cost","en":"Cost","tr":"Maliyet"},{"c":"language","en":"Language barrier","tr":"Dil engeli"},{"c":"nohelp","en":"Not believing it would help","tr":"İşe yarayacağına inanmamak"}],"cb":{"var":"Destek almanın önündeki engeller","kind":"literature","src":"Yardım arama engelleri literatürüne dayalı proje maddeleri; yalnızca C03 = 2, 4 veya 5 olanlara sorulur.","an":"Gösterilen öğrenciler içinde her engelin oranı (payda belirtilir).","sig":"Programın kullanılmasını engelleyecek faktörler (zaman, gizlilik, not kaygısı, bilgi eksikliği).","sol":"Zaman → kısa/esnek formatlar; gizlilik ve not kaygısı → fakülteden bağımsız, gizli kanal ve açık güvence; bilgi → görünürlük kampanyası; dil → İngilizce destek.","lim":"Koşullu soru; oranlar tüm örnekleme değil, soruyu görenlere göre hesaplanır."}},{"id":"C04","type":"multi","group":10,"q":{"en":"This semester, who have you turned to for support with study-related difficulties?","tr":"Bu dönem eğitimle ilgili zorluklarda kimlerden destek aldın?"},"hint":{"en":"Select all that apply.","tr":"Uygun olanların hepsini seç."},"options":[{"c":"peers","en":"Classmates or friends","tr":"Sınıf arkadaşları veya arkadaşlar"},{"c":"family","en":"Family","tr":"Aile"},{"c":"seniors","en":"Senior students","tr":"Üst sınıf öğrencileri"},{"c":"faculty","en":"An instructor or faculty member","tr":"Bir öğretim elemanı"},{"c":"advisor","en":"My academic advisor","tr":"Danışman hocam"},{"c":"counsel","en":"The university's psychological counselling unit","tr":"Üniversitenin psikolojik danışmanlık birimi"},{"c":"outside","en":"A professional outside the university","tr":"Üniversite dışından bir uzman"},{"c":"none","en":"No one","tr":"Hiç kimse","excl":true}],"cb":{"var":"Kullanılan destek kaynakları","kind":"project","src":"Proje maddesi (destek türleri, çoklu seçim).","an":"Her kaynağın kullanım oranı; 'hiç kimse' oranı; C03 ile çapraz tablo.","sig":"Hangi kanalların işlediği (ör. akranlar) ve hangilerinin az kullanıldığı (ör. danışmanlık birimi).","sol":"Çok kullanılan kanalı güçlendirme (akran mentorluğu); az kullanılan resmi kanalların tanıtımı ve erişimi.","lim":"Kullanım sıklığı ve memnuniyet ölçülmez."}}]},{"id":"S6","domain":"D6","title":{"en":"Your voice","tr":"Senin sesin"},"lead":{"en":"What would actually make a difference. This part shapes what we build.","tr":"Gerçekten fark yaratacak olan ne? Bu bölüm neyi hazırlayacağımızı belirleyecek."},"questions":[{"id":"V01","type":"multi","max":3,"group":11,"q":{"en":"Which changes would help you most?","tr":"Hangi değişiklikler sana en çok yardımcı olur?"},"hint":{"en":"Choose up to 3.","tr":"En fazla 3 tane seç."},"options":[{"c":"exams","en":"A more balanced exam calendar","tr":"Daha dengeli bir sınav takvimi","lvl":"faculty"},{"c":"quotas","en":"Clearer, more realistic clinical requirements","tr":"Daha net ve gerçekçi klinik gereksinimler","lvl":"faculty"},{"c":"patients","en":"Support with finding patients and managing appointments","tr":"Hasta bulma ve randevu yönetiminde destek","lvl":"faculty"},{"c":"consistency","en":"More consistent assessment across instructors","tr":"Öğretim elemanları arasında daha tutarlı değerlendirme","lvl":"faculty"},{"c":"waiting","en":"Shorter waiting times for approval in the clinic","tr":"Klinikte onay için daha kısa bekleme süreleri","lvl":"faculty"},{"c":"breaks","en":"Protected breaks for food and water on clinic days","tr":"Klinik günlerinde yemek ve su için ayrılmış molalar","lvl":"faculty"},{"c":"mentoring","en":"Peer mentoring from senior students","tr":"Üst sınıflardan akran mentorluğu","lvl":"student"},{"c":"workshops","en":"Short practical workshops (stress, time, exam strategies)","tr":"Kısa uygulamalı atölyeler (stres, zaman, sınav stratejileri)","lvl":"student"},{"c":"counselling","en":"Easier access to confidential psychological counselling","tr":"Gizli psikolojik danışmanlığa daha kolay erişim","lvl":"student"},{"c":"guide","en":"A practical digital guide for stress and time management","tr":"Stres ve zaman yönetimi için pratik bir dijital rehber","lvl":"student"},{"c":"language","en":"Support for communicating with Turkish-speaking patients","tr":"Türkçe konuşan hastalarla iletişim için destek","lvl":"student"}],"cb":{"var":"Öncelikli değişiklikler (en fazla 3)","kind":"project","src":"Proje maddesi; stres kaynaklarıyla eşleşen çözüm listesi.","an":"Her seçeneğin oranı ve sıralaması; fakülte düzeyi ve öğrenci düzeyi seçeneklerinin payı; stres kaynaklarıyla tutarlılık kontrolü (ör. A01_findpt yüksek olanlar 'patients' seçiyor mu?).","sig":"Öğrencilerin kendi önceliklendirdiği çözümler; sistemsel ve bireysel çözümlerin dengesi.","sol":"İlk 3 seçenek fakülte yönetimine sunulacak önerilerin omurgasını oluşturur; öğrenci düzeyindekiler rehberin içeriğini belirler.","lim":"Önceden belirlenmiş listeyle sınırlı; açık uçlu soru (V03) bu sınırı kısmen dengeler."}},{"id":"V02","type":"multi","group":12,"q":{"en":"If we create a support program, how would you actually use it?","tr":"Bir destek programı hazırlarsak onu gerçekte nasıl kullanırdın?"},"hint":{"en":"Select all that apply.","tr":"Uygun olanların hepsini seç."},"options":[{"c":"short","en":"Short online content (5–10 minutes)","tr":"Kısa çevrim içi içerikler (5–10 dakika)"},{"c":"digital","en":"A digital guide I can use any time","tr":"İstediğim zaman kullanabileceğim dijital bir rehber"},{"c":"workshop","en":"Short in-person workshops (30–45 minutes)","tr":"Kısa yüz yüze atölyeler (30–45 dakika)"},{"c":"group","en":"Small-group sessions","tr":"Küçük grup oturumları"},{"c":"oneone","en":"One-to-one confidential sessions","tr":"Birebir gizli görüşmeler"},{"c":"peer","en":"Peer mentoring","tr":"Akran mentorluğu"},{"c":"notint","en":"I'm not interested at the moment","tr":"Şu an ilgilenmiyorum","excl":true}],"cb":{"var":"Tercih edilen program formatı","kind":"project","src":"Proje maddesi; beyan edilen katılım niyeti.","an":"Her formatın oranı; 'ilgilenmiyorum' oranı; C05 engelleriyle (ör. zaman) çapraz tablo.","sig":"Rehberin ve programın hangi formatta kullanılacağı.","sol":"En çok seçilen 2 format pilot programın ilk sürümü olur.","lim":"Niyet beyanıdır; gerçek katılım pilotta ayrıca ölçülmelidir."}},{"id":"V03","type":"text","group":13,"max":800,"q":{"en":"If you could change one thing to make life better for clinical students, what would it be?","tr":"Klinik öğrencilerinin hayatını iyileştirmek için tek bir şeyi değiştirebilseydin, bu ne olurdu?"},"hint":{"en":"Optional. Please don't include names or details that could identify you, other people or patients.","tr":"İsteğe bağlı. Lütfen seni, başkalarını veya hastaları tanınır kılacak isim ya da ayrıntı yazma."},"cb":{"var":"Açık uçlu öneri","kind":"project","src":"Proje; kapalı seçeneklerin dışındaki ihtiyaçları yakalamak için.","an":"Tümevarımsal tematik analiz (iki kodlayıcı, ortak kod kitabı); her tema için yanıt sayısı ve anonimleştirilmiş örnek alıntı.","sig":"Listede olmayan sorunlar ve çözüm önerileri.","sol":"Sık temalar öneri raporuna ve rehbere eklenir.","lim":"Gönüllü yanıt verenlerle sınırlı; tanınabilir ayrıntı içeren yanıtlar raporlamadan önce düzenlenir."}}]}],"text":{"brand":{"en":"BEYOND THE CLINIC","tr":"KLİNİĞİN ÖTESİNDE"},"tagline":{"en":"Because behind every future dentist, there is a human being.","tr":"Çünkü her diş hekimi adayının ardında bir insan var."},"signature":{"en":"Built by students. For students.","tr":"Öğrenciler tarafından. Öğrenciler için."},"org":{"en":"İstinye University · Faculty of Dentistry · Student Leadership Program (LÖP)","tr":"İstinye Üniversitesi · Diş Hekimliği Fakültesi · Lider Öğrenci Programı (LÖP)"},"chooseLang":{"en":"Choose your language","tr":"Dilini seç"},"introTitle":{"en":"We're students too.","tr":"Biz de öğrenciyiz."},"intro":{"en":["We're dental students at İstinye, just like you. We know the reality of the clinical years — the quotas, the exams, the long days — because we live it too.","This short survey is part of our Student Leadership Program project. We want to understand what clinical students' days really look like: what is hard, what helps, and what would actually make a difference. Your answers will shape a practical support guide and the recommendations we bring to the faculty."],"tr":["Biz de senin gibi İstinye'de diş hekimliği öğrencisiyiz. Klinik yılların gerçeğini — kotaları, sınavları, uzun günleri — biliyoruz, çünkü biz de yaşıyoruz.","Bu kısa anket, Lider Öğrenci Programı kapsamındaki projemizin bir parçası. Klinik öğrencilerinin günlerinin gerçekte nasıl geçtiğini anlamak istiyoruz: neyin zor olduğunu, neyin iyi geldiğini ve neyin gerçekten fark yaratacağını. Yanıtların, hazırlayacağımız pratik destek rehberini ve fakülteye sunacağımız önerileri şekillendirecek."]},"facts":{"en":[["clock","About 5 minutes."],["lock","Anonymous. We don't ask for your name, email or student number, and we can't see who answered."],["hand","Voluntary. Skip any question or stop at any time. Taking part, or not, has no effect on your grades or clinical evaluations."],["chart","Results are only reported as group totals."],["info","This is not a psychological test. You won't get a score."]],"tr":[["clock","Yaklaşık 5 dakika."],["lock","Anonim. Adını, e-postanı veya öğrenci numaranı sormuyoruz ve kimin yanıt verdiğini göremeyiz."],["hand","Gönüllü. İstediğin soruyu atlayabilir, istediğin an bırakabilirsin. Katılıp katılmaman notlarını veya klinik değerlendirmelerini etkilemez."],["chart","Sonuçlar yalnızca toplu olarak raporlanır."],["info","Bu bir psikolojik test değildir. Sana bir puan gösterilmez."]]},"consent":{"en":"By starting, you confirm that you are a 4th- or 5th-year dental student and agree to take part.","tr":"Başlayarak 4. veya 5. sınıf diş hekimliği öğrencisi olduğunu ve katılmayı kabul ettiğini onaylamış olursun."},"start":{"en":"Start the survey","tr":"Ankete başla"},"next":{"en":"Continue","tr":"Devam"},"back":{"en":"Back","tr":"Geri"},"submit":{"en":"Submit my answers","tr":"Yanıtlarımı gönder"},"sending":{"en":"Sending…","tr":"Gönderiliyor…"},"section":{"en":"Part","tr":"Bölüm"},"of":{"en":"of","tr":"/"},"skip":{"en":"Skip","tr":"Atla"},"edit":{"en":"Change","tr":"Değiştir"},"answered":{"en":"answered","tr":"yanıtlandı"},"itemOf":{"en":"{i} of {n}","tr":"{i} / {n}"},"allDone":{"en":"All set — tap any answer to change it.","tr":"Tamamlandı — değiştirmek için bir yanıta dokun."},"maxReached":{"en":"{k} of {max} selected","tr":"{k} / {max} seçildi"},"optional":{"en":"Every question is optional.","tr":"Her soru isteğe bağlıdır."},"chars":{"en":"{n} characters left","tr":"{n} karakter kaldı"},"errorTitle":{"en":"We couldn't send your answers.","tr":"Yanıtların gönderilemedi."},"errorBody":{"en":"Your answers are still saved on this page. Check your connection and try again.","tr":"Yanıtların bu sayfada kayıtlı duruyor. Bağlantını kontrol edip tekrar dene."},"retry":{"en":"Try again","tr":"Tekrar dene"},"thanksTitle":{"en":"Thank you.","tr":"Teşekkürler."},"thanksBody":{"en":"Your answers have been received. Once results are in, we'll share what we learned — as group results only — and what we're building from it.","tr":"Yanıtların bize ulaştı. Sonuçlar netleştiğinde öğrendiklerimizi — yalnızca toplu sonuçlar olarak — ve bunlardan ne hazırladığımızı paylaşacağız."},"supportTitle":{"en":"If something here was hard to think about","tr":"Bu sorular zor bir şeyi hatırlattıysa"},"supportBody":{"en":"You don't have to handle it alone. İstinye University's Psychological Counselling Unit offers free, confidential support to students. In an emergency, call 112.","tr":"Bununla tek başına baş etmek zorunda değilsin. İstinye Üniversitesi Psikolojik Danışmanlık Birimi öğrencilere ücretsiz ve gizli destek sunuyor. Acil bir durumda 112'yi ara."},"supportLink":{"en":"Psychological Counselling Unit","tr":"Psikolojik Danışmanlık Birimi"},"supportUrl":"https://sks.istinye.edu.tr/en/pcu","already":{"en":"You've already completed this survey on this device. Thank you!","tr":"Bu ankete bu cihazdan zaten katıldın. Teşekkürler!"},"againLink":{"en":"Someone else is using this device — start a new response","tr":"Bu cihazı başka biri kullanıyor — yeni bir yanıt başlat"},"demoNote":{"en":"Preview mode — answers are not sent anywhere.","tr":"Önizleme modu — yanıtlar hiçbir yere gönderilmez."},"resume":{"en":"Welcome back — we kept your answers.","tr":"Tekrar hoş geldin — yanıtlarını sakladık."}}};
+const CONFIG = {"endpoint": "https://gjkfcqfymcxdstchottl.supabase.co/rest/v1/rpc/submit_response", "key": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imdqa2ZjcWZ5bWN4ZHN0Y2hvdHRsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcxNjY2NjQsImV4cCI6MjExMjc0MjY2NH0.mGn174iPoRJQ1uqEP9bcw3Qy6SRMAKOEq4UbY4JKNNQ", "demo": false};
+const KEY = "btc_" + SURVEY.version;
+const LIVE = /^https:\/\/[a-z0-9]+\.supabase\.co\/rest\/v1\/rpc\/submit_response$/.test(CONFIG.endpoint || "") && !!CONFIG.key;
+const T = SURVEY.text, SC = SURVEY.scales, SECS = SURVEY.sections;
+const app = document.getElementById("app");
+const store = {
+  get(s, k){ try { return JSON.parse(s.getItem(k)); } catch(e){ return null; } },
+  set(s, k, v){ try { s.setItem(k, JSON.stringify(v)); } catch(e){} },
+  del(s, k){ try { s.removeItem(k); } catch(e){} }
+};
+const SS = (()=>{ try { return window.sessionStorage; } catch(e){ return null; } })();
+const LS = (()=>{ try { return window.localStorage; } catch(e){ return null; } })();
+function rid(){ const a = new Uint8Array(12); (window.crypto||{getRandomValues:x=>x.map(()=>Math.random()*256|0)}).getRandomValues(a); return Array.from(a, b=>b.toString(16).padStart(2,"0")).join(""); }
+let st = {lang:null, screen:"lang", sec:0, a:{}, pos:{}, t0:null, nonce:rid(), sending:false};
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const L = o => o ? (o[st.lang] != null ? o[st.lang] : o.en) : "";
+const fmt = (s, m) => s.replace(/\{(\w+)\}/g, (_, k) => m[k]);
+const allQs = () => SECS.flatMap(s => s.questions);
+const qById = id => allQs().find(q => q.id === id);
+const ICON = {
+  clock:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  lock:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>',
+  hand:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5s-7-4.3-7-9.6A3.9 3.9 0 0 1 12 8.6a3.9 3.9 0 0 1 7 2.3c0 5.3-7 9.6-7 9.6z"/></svg>',
+  chart:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 20h16M7 16v-4M12 16V7M17 16v-6"/></svg>',
+  info:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></svg>',
+  arrow:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  back:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',
+  check:'<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  ok:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'
+};
+
+/* ---------- visibility, answers, progress ---------- */
+function visible(q){
+  if (q.showIf){ for (const k in q.showIf){ if (!q.showIf[k].includes(st.a[k])) return false; } }
+  if (q.pipeFrom){ const sel = (st.a[q.pipeFrom] || []).filter(c => !isExcl(q.pipeFrom, c)); if (!sel.length) return false; }
+  return true;
+}
+function isExcl(qid, code){ const q = qById(qid); const o = (q.options||[]).find(o => String(o.c) === String(code)); return !!(o && o.excl); }
+function units(q){ return q.type === "rating" ? q.items.map(it => ({id: it.id, done: st.a[it.id] != null})) : [{id:q.id, done: answered(q)}]; }
+function answered(q){ const v = st.a[q.id]; if (q.type === "multi") return Array.isArray(v) && v.length > 0; if (q.type === "text") return !!(v && v.trim()); return v != null; }
+function progress(){
+  const n = SECS.length; if (st.screen !== "sec") return st.screen === "done" ? 1 : 0;
+  const us = SECS[st.sec].questions.filter(visible).flatMap(units);
+  const f = us.length ? us.filter(u => u.done).length / us.length : 0;
+  return (st.sec + f) / n;
+}
+function prune(){
+  for (const q of allQs()){
+    if (!visible(q)){ delete st.a[q.id]; }
+    if (q.pipeFrom && st.a[q.id] != null){
+      const ok = (st.a[q.pipeFrom] || []).map(String).concat((q.extra||[]).map(o => String(o.c)));
+      if (!ok.includes(String(st.a[q.id]))) delete st.a[q.id];
+    }
+  }
+}
+function save(){ if (SS) store.set(SS, KEY, {lang:st.lang, screen:st.screen, sec:st.sec, a:st.a, pos:st.pos, t0:st.t0, nonce:st.nonce}); }
+
+/* ---------- renderers ---------- */
+function optBtn(q, o, on, opts){
+  opts = opts || {};
+  const role = q.type === "multi" ? "checkbox" : "radio";
+  return `<button type="button" class="opt ${q.type === "multi" ? "multi" : ""}${o.na ? " na" : ""}" role="${role}" aria-checked="${on}" data-q="${q.id}" data-c="${esc(o.c != null ? o.c : o.v)}"${opts.disabled ? " disabled" : ""}><span class="ind" aria-hidden="true"></span><span>${esc(L(o))}</span></button>`;
+}
+function renderSingle(q){
+  let options = q.options || [];
+  if (q.pipeFrom){
+    const src = qById(q.pipeFrom), sel = (st.a[q.pipeFrom] || []).map(String);
+    options = src.options.filter(o => sel.includes(String(o.c)) && !o.excl).concat(q.extra || []);
+  }
+  const cur = st.a[q.id];
+  return `<div class="opts" role="radiogroup" aria-labelledby="t-${q.id}">${options.map(o => optBtn(q, o, String(cur) === String(o.c))).join("")}</div>`;
+}
+function renderMulti(q){
+  const cur = (st.a[q.id] || []).map(String), full = q.max && cur.length >= q.max;
+  const two = q.options.length >= 9 && q.options.every(o => L(o).length <= 46);
+  let h = `<div class="opts${two ? " two" : ""}" role="group" aria-labelledby="t-${q.id}">` +
+    q.options.map(o => optBtn(q, o, cur.includes(String(o.c)), {disabled: full && !cur.includes(String(o.c))})).join("") + `</div>`;
+  if (q.max) h += `<p class="counter" aria-live="polite">${esc(fmt(L(T.maxReached), {k: cur.length, max: q.max}))}</p>`;
+  return h;
+}
+function scaleOf(q, it){ return SC[it.scale || q.scale]; }
+function labelFor(q, it){ const v = st.a[it.id]; if (v == null) return null; const o = scaleOf(q, it).find(o => o.v === v); return o ? L(o) : null; }
+function curPos(q){
+  if (st.pos[q.id] != null) return st.pos[q.id];
+  const i = q.items.findIndex(it => st.a[it.id] == null); return i < 0 ? q.items.length : i;
+}
+function renderRating(q){
+  const n = q.items.length, p = curPos(q);
+  let h = `<div class="dots" aria-label="${esc(fmt(L(T.itemOf), {i: Math.min(p + 1, n), n}))}">` + q.items.map((it, i) =>
+    `<button type="button" class="dot${st.a[it.id] != null ? " done" : ""}${i === p ? " cur" : ""}" data-goto="${q.id}" data-i="${i}" aria-label="${i + 1}"><i></i></button>`).join("") + `</div>`;
+  if (p < n){
+    const it = q.items[p], sc = scaleOf(q, it);
+    h += `<div class="item"><p class="count">${esc(fmt(L(T.itemOf), {i: p + 1, n}))}</p>
+      <p class="itext" id="it-${it.id}" tabindex="-1">${esc(L(it))}</p>
+      <div class="scale" role="radiogroup" aria-labelledby="it-${it.id}">${sc.map(o =>
+        `<button type="button" class="opt${o.na ? " na" : ""}" role="radio" aria-checked="${st.a[it.id] === o.v}" data-rate="${it.id}" data-qq="${q.id}" data-v="${o.v}"><span class="ind" aria-hidden="true"></span><span style="flex:1">${esc(L(o))}</span>${q.showValues ? `<span class="val">${o.v}</span>` : ""}</button>`).join("")}</div>
+      <button type="button" class="skip" data-skipitem="${q.id}">${esc(L(T.skip))}</button></div>`;
+  } else {
+    h += `<p class="okline">${ICON.ok}${esc(L(T.allDone))}</p><ul class="summary">` + q.items.map((it, i) => {
+      const lab = labelFor(q, it);
+      return `<li><button type="button" data-goto="${q.id}" data-i="${i}"><span class="s-i">${esc(L(it))}</span><span class="s-a${lab ? "" : " empty"}">${esc(lab || "—")}</span></button></li>`;
+    }).join("") + `</ul>`;
+  }
+  return h;
+}
+function renderText(q){
+  const v = st.a[q.id] || "";
+  return `<textarea id="ta-${q.id}" data-text="${q.id}" maxlength="${q.max}" aria-labelledby="t-${q.id}" rows="5">${esc(v)}</textarea><p class="chars" id="ch-${q.id}">${esc(fmt(L(T.chars), {n: q.max - v.length}))}</p>`;
+}
+function renderQ(q){
+  if (!visible(q)) return `<div data-card="${q.id}" hidden></div>`;
+  const isRate = q.type === "rating";
+  let h = `<section class="card${isRate ? " rate" : ""}" data-card="${q.id}">`;
+  if (isRate){
+    h += `<p class="stem" id="t-${q.id}"><strong>${esc(L(q.q))}</strong></p>`;
+    if (q.hint) h += `<p class="hint">${esc(L(q.hint))}</p>`;
+    h += renderRating(q);
+    if (q.credit) h += `<p class="credit">${esc(L(q.credit))}</p>`;
+  } else {
+    h += `<h3 class="qt" id="t-${q.id}">${esc(L(q.q))}</h3>`;
+    if (q.hint) h += `<p class="hint">${esc(L(q.hint))}</p>`;
+    h += q.type === "single" ? renderSingle(q) : q.type === "multi" ? renderMulti(q) : renderText(q);
+  }
+  return h + `</section>`;
+}
+function topBar(){
+  const n = SECS.length;
+  return `<header class="top"><div class="wrap"><span class="brand">${esc(L(T.brand))}</span><span class="step">${esc(L(T.section))} ${st.sec + 1} ${esc(L(T.of))} ${n}</span></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(progress() * 100)}"><i style="width:${(progress() * 100).toFixed(1)}%"></i></div></header>`;
+}
+function nav(){
+  const last = st.sec === SECS.length - 1;
+  return `<nav class="nav"><div class="wrap"><button type="button" class="btn ghost" data-act="back">${esc(L(T.back))}</button><button type="button" class="btn primary" data-act="${last ? "submit" : "next"}"${st.sending ? " disabled" : ""}>${esc(st.sending ? L(T.sending) : last ? L(T.submit) : L(T.next))}</button></div></nav>`;
+}
+function screenLang(){
+  return `<main><section class="hero"><div class="wrap">
+    <p class="org">${esc(T.org.tr)}</p>
+    <h1><span>Beyond the Clinic</span><span class="alt">Kliniğin Ötesinde</span></h1>
+  </div></section>
+  <section class="langs"><div class="wrap">
+    <h2 class="askl" lang="tr">Ankete hangi dilde yanıt vermek istersin?</h2>
+    <h2 class="askl alt" lang="en">Which language would you like to answer in?</h2>
+    <button type="button" class="langbtn" data-lang="tr" lang="tr"><span><strong>Türkçe</strong><small>Tüm anket Türkçe açılır</small></span>${ICON.arrow}</button>
+    <button type="button" class="langbtn" data-lang="en" lang="en"><span><strong>English</strong><small>The whole survey opens in English</small></span>${ICON.arrow}</button>
+  </div></section></main>`;
+}
+function screenIntro(){
+  return `<main class="page"><div class="wrap">
+    <button type="button" class="backlink" data-act="tolang">${ICON.back}${st.lang === "tr" ? "Dil değiştir" : "Change language"}</button>
+    ${CONFIG.demo ? `<div class="demo">${esc(L(T.demoNote))}</div>` : (!LIVE ? `<div class="demo" style="background:#FDECEC;border-color:#E8B4B4;color:#7A1C1C">Setup needed: the survey is not connected yet. · Kurulum gerekli: anket henüz bağlı değil.</div>` : "")}
+    <p class="kicker">${esc(L(T.brand))}</p>
+    <p class="lead serif" style="font-size:19px;color:var(--wine);margin:0 0 14px">${esc(L(T.tagline))}</p>
+    <h2 class="title">${esc(L(T.introTitle))}</h2>
+    ${L(T.intro).map(p => `<p>${esc(p)}</p>`).join("")}
+    <ul class="facts">${L(T.facts).map(f => `<li>${ICON[f[0]]}<span>${esc(f[1])}</span></li>`).join("")}</ul>
+    <p class="consent">${esc(L(T.consent))}</p>
+    <p class="sig" style="text-align:left;padding:14px 0 0">${esc(L(T.signature))} — LÖP · ${esc(L(T.brand))}</p>
+  </div></main>
+  <nav class="nav"><div class="wrap"><button type="button" class="btn primary" data-act="start">${esc(L(T.start))}</button></div></nav>`;
+}
+function screenSec(){
+  const s = SECS[st.sec];
+  return topBar() + `<main class="page"><div class="wrap">
+    ${CONFIG.demo ? `<div class="demo">${esc(L(T.demoNote))}</div>` : ""}
+    <p class="kicker">${esc(L(T.section))} ${st.sec + 1}</p>
+    <h2 class="title" tabindex="-1" id="sec-title">${esc(L(s.title))}</h2>
+    <p class="lead">${esc(L(s.lead))}</p>
+    ${st.sec === 0 ? `<p class="opt-note">${esc(L(T.optional))}</p>` : `<div style="height:14px"></div>`}
+    ${s.questions.map(renderQ).join("")}
+  </div></main>` + nav();
+}
+function screenDone(){
+  return `<main class="page"><div class="wrap">
+    <div class="done-mark">${ICON.check}</div>
+    <h2 class="title">${esc(L(T.thanksTitle))}</h2>
+    <p>${esc(L(T.thanksBody))}</p>
+    <div class="support"><h3>${esc(L(T.supportTitle))}</h3><p>${esc(L(T.supportBody))}</p><a href="${esc(T.supportUrl)}" target="_blank" rel="noopener noreferrer">${esc(L(T.supportLink))} ↗</a></div>
+    ${CONFIG.demo && st.lastPayload ? `<details class="payload"><summary>${st.lang === "tr" ? "Kaydedilecek veriyi gör (önizleme)" : "See the data this would save (preview)"}</summary><pre>${esc(JSON.stringify(st.lastPayload, null, 1))}</pre></details>` : ""}
+    <p class="sig" style="text-align:left">${esc(L(T.signature))}</p>
+  </div></main>`;
+}
+function screenError(){
+  return `<main class="page"><div class="wrap"><h2 class="title">${esc(L(T.errorTitle))}</h2><p>${esc(L(T.errorBody))}</p></div></main>
+  <nav class="nav"><div class="wrap"><button type="button" class="btn ghost" data-act="backtosec">${esc(L(T.back))}</button><button type="button" class="btn primary" data-act="submit">${esc(L(T.retry))}</button></div></nav>`;
+}
+function screenAlready(){
+  const l = st.lang || "tr";
+  return `<main class="page"><div class="wrap"><div class="done-mark">${ICON.check}</div>
+    <h2 class="title">${esc(T.thanksTitle[l])}</h2><p>${esc(T.already.tr)}</p><p lang="en">${esc(T.already.en)}</p>
+    <button type="button" class="backlink" data-act="restart" style="text-decoration:underline">${esc(T.againLink[l])}</button></div></main>`;
+}
+function render(focusTitle){
+  document.documentElement.lang = st.lang || "tr";
+  app.innerHTML = st.screen === "lang" ? screenLang() : st.screen === "intro" ? screenIntro() : st.screen === "sec" ? screenSec()
+    : st.screen === "done" ? screenDone() : st.screen === "error" ? screenError() : screenAlready();
+  if (focusTitle){ window.scrollTo(0, 0); const t = document.getElementById("sec-title"); if (t) t.focus({preventScroll:true}); }
+}
+function rerenderCards(ids){
+  for (const id of ids){
+    const el = app.querySelector(`[data-card="${id}"]`); if (!el) continue;
+    const tmp = document.createElement("div"); tmp.innerHTML = renderQ(qById(id)); el.replaceWith(tmp.firstElementChild);
+  }
+  const bar = app.querySelector(".bar"); if (bar){ const p = progress(); bar.querySelector("i").style.width = (p * 100).toFixed(1) + "%"; bar.setAttribute("aria-valuenow", Math.round(p * 100)); }
+}
+function dependents(qid){ return allQs().filter(q => q.pipeFrom === qid || (q.showIf && q.showIf[qid])).map(q => q.id); }
+function toast(msg){ const d = document.createElement("div"); d.className = "toast"; d.textContent = msg; document.body.appendChild(d); setTimeout(() => d.remove(), 2600); }
+
+/* ---------- payload ---------- */
+function buildPayload(){
+  const d = {};
+  for (const s of SECS) for (const q of s.questions){
+    const vis = visible(q);
+    if (q.type === "single"){ d[q.id] = vis && st.a[q.id] != null ? String(st.a[q.id]) : ""; }
+    else if (q.type === "multi"){ const sel = vis ? (st.a[q.id] || []).map(String) : []; for (const o of q.options) d[`${q.id}_${o.c}`] = sel.length ? (sel.includes(String(o.c)) ? "1" : "0") : ""; }
+    else if (q.type === "rating"){ for (const it of q.items) d[it.id] = st.a[it.id] != null ? String(st.a[it.id]) : ""; }
+    else if (q.type === "text"){ d[q.id] = vis ? String(st.a[q.id] || "").trim().slice(0, q.max) : ""; }
+  }
+  const hp = document.getElementById("hp");
+  return {v: SURVEY.version, lang: st.lang, dur: st.t0 ? Math.round((Date.now() - st.t0) / 1000) : null, nonce: st.nonce, hp: hp ? hp.value : "", data: d};
+}
+async function submit(){
+  if (st.sending) return;
+  const p = buildPayload(); st.lastPayload = p;
+  if (CONFIG.demo){ finish(); return; }
+  if (!LIVE){ st.screen = "error"; render(true); return; }
+  st.sending = true; render();
+  let ok = false;
+  try {
+    const h = {"Content-Type":"application/json", "apikey":CONFIG.key};
+    if (/^eyJ/.test(CONFIG.key)) h.Authorization = "Bearer " + CONFIG.key;
+    const r = await fetch(CONFIG.endpoint, {method:"POST", headers:h, body: JSON.stringify({p})});
+    const j = await r.json(); ok = r.ok && !!(j && j.ok);
+  } catch (e) { ok = false; }
+  st.sending = false;
+  if (ok) finish(); else { st.screen = "error"; render(true); }
+}
+function finish(){
+  st.screen = "done";
+  if (SS) store.del(SS, KEY);
+  if (LS && !CONFIG.demo) store.set(LS, KEY + "_done", new Date().toISOString().slice(0, 10));
+  render(true);
+}
+
+/* ---------- events ---------- */
+app.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b || b.disabled) return;
+  if (b.dataset.lang){ st.lang = b.dataset.lang; st.screen = "intro"; save(); render(true); return; }
+  const act = b.dataset.act;
+  if (act === "tolang"){ st.lang = null; st.screen = "lang"; save(); render(true); return; }
+  if (act === "start"){ if (!st.t0) st.t0 = Date.now(); st.screen = "sec"; st.sec = 0; save(); render(true); return; }
+  if (act === "next"){ st.sec = Math.min(st.sec + 1, SECS.length - 1); save(); render(true); return; }
+  if (act === "back"){ if (st.sec === 0) st.screen = "intro"; else st.sec--; save(); render(true); return; }
+  if (act === "submit"){ submit(); return; }
+  if (act === "backtosec"){ st.screen = "sec"; render(true); return; }
+  if (act === "restart"){ if (LS) store.del(LS, KEY + "_done"); st = {lang:null, screen:"lang", sec:0, a:{}, pos:{}, t0:null, nonce:rid(), sending:false}; render(true); return; }
+  if (b.dataset.rate){
+    const qid = b.dataset.qq, q = qById(qid), id = b.dataset.rate, v = Number(b.dataset.v);
+    st.a[id] = v;
+    b.parentElement.querySelectorAll(".opt").forEach(x => x.setAttribute("aria-checked", String(x === b)));
+    const i = q.items.findIndex(it => it.id === id);
+    let nx = q.items.findIndex((it, k) => k > i && st.a[it.id] == null); if (nx < 0) nx = q.items.findIndex(it => st.a[it.id] == null); if (nx < 0) nx = q.items.length;
+    st.pos[qid] = nx; save();
+    setTimeout(() => { rerenderCards([qid]); const f = document.getElementById(nx < q.items.length ? "it-" + q.items[nx].id : ""); if (f) f.focus({preventScroll:true}); }, 170);
+    return;
+  }
+  if (b.dataset.skipitem){ const q = qById(b.dataset.skipitem), p = curPos(q); st.pos[q.id] = p + 1 >= q.items.length ? q.items.length : p + 1; save(); rerenderCards([q.id]); return; }
+  if (b.dataset.goto){ st.pos[b.dataset.goto] = Number(b.dataset.i); save(); rerenderCards([b.dataset.goto]); return; }
+  if (b.dataset.q){
+    const q = qById(b.dataset.q), raw = b.dataset.c, code = isNaN(Number(raw)) ? raw : Number(raw);
+    if (q.type === "single"){ st.a[q.id] = (q.pipeFrom || isNaN(Number(raw))) ? raw : code; }
+    else {
+      let cur = (st.a[q.id] || []).map(String); const c = String(raw);
+      if (cur.includes(c)) cur = cur.filter(x => x !== c);
+      else if (isExcl(q.id, c)) cur = [c];
+      else { cur = cur.filter(x => !isExcl(q.id, x)); if (!q.max || cur.length < q.max) cur.push(c); }
+      st.a[q.id] = cur;
+    }
+    prune(); save(); rerenderCards([q.id, ...dependents(q.id)]); return;
+  }
+});
+app.addEventListener("input", e => {
+  const t = e.target; if (!t.dataset || !t.dataset.text) return;
+  const q = qById(t.dataset.text); st.a[q.id] = t.value; save();
+  const ch = document.getElementById("ch-" + q.id); if (ch) ch.textContent = fmt(L(T.chars), {n: q.max - t.value.length});
+});
+
+/* ---------- boot ---------- */
+(function boot(){
+  const done = LS && store.get(LS, KEY + "_done");
+  const saved = SS && store.get(SS, KEY);
+  if (done && !CONFIG.demo){ st.screen = "already"; render(); return; }
+  if (saved && saved.lang){ Object.assign(st, saved); render(); if (st.screen === "sec") toast(L(T.resume)); return; }
+  render();
+})();
+window.__btc = {state: () => st, payload: buildPayload, survey: SURVEY};
+</script>
+</body>
+</html>
